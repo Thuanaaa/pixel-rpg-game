@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lối Mòn Rừng Sương</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 12px;
+      background: radial-gradient(ellipse at 50% 10%, #233931, #101a18 65%);
+      color: #e7eadb;
+      font: 15px/1.55 system-ui, sans-serif;
+    }
+    main { width: min(964px, 100%); }
+    header { margin-bottom: 16px; }
+    .label { color: #b7cd8a; font: 700 12px monospace; letter-spacing: .18em; }
+    h1 { margin: 3px 0; font-size: clamp(26px, 5vw, 40px); line-height: 1.15; }
+    p { margin: 0; color: #becbbd; }
+    .screen { position: relative; border: 2px solid #647753; box-shadow: 0 12px 40px #0007; }
+    canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; cursor: crosshair; }
+    .message {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      padding: 16px; text-align: center; color: #fff; background: #101a18e8;
+    }
+    .message[hidden] { display: none; }
+    .game-over { background: #101a18b8; }
+    .game-over section { padding: 12px 24px; border: 2px solid #8a9b65; background: #192721; }
+    .game-over h2 { margin: 0 0 4px; font-size: clamp(20px, 4vw, 32px); }
+    .game-over button {
+      margin-top: 10px; padding: 5px 12px; border: 2px solid #91a76b;
+      background: #344731; color: #fff; font: inherit; cursor: pointer;
+    }
+    .game-over button:hover, .game-over button:focus-visible { background: #52663e; }
+    footer { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+    .element-hint { flex-basis: 100%; color: #b7cd8a; }
+    .combo-hint { flex-basis: 100%; color: #f1ddb0; }
+    kbd { padding: 2px 5px; background: #24352e; border: 1px solid #536954; border-radius: 3px; color: #fff; }
+  </style>
+  <script src="src/combat.js" defer></script>
+  <script src="src/rpg.js" defer></script>
+  <script src="src/fx.js" defer></script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">PIXEL-ART SIDESCROLLER</p>
+      <h1>Lối Mòn Rừng Sương</h1>
+      <p>Men theo lối mòn và hạ những con lợn rừng đang tuần tra.</p>
+    </header>
+    <div class="screen">
+      <canvas id="game" width="480" height="270" tabindex="-1" aria-label="Lối Mòn Rừng Sương" aria-describedby="controls">Trình duyệt của bạn không hỗ trợ Canvas.</canvas>
+      <p id="message" class="message" role="status">Đang tải hình ảnh…</p>
+      <div id="game-over" class="message game-over" role="dialog" aria-labelledby="game-over-title" aria-describedby="game-over-score" hidden>
+        <section>
+          <h2 id="game-over-title">Game Over</h2>
+          <p id="game-over-score"></p>
+          <button id="restart" type="button">Chơi lại <kbd>R</kbd></button>
+        </section>
+      </div>
+    </div>
+    <footer id="controls">
+      <p><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> Di chuyển</p>
+      <p><kbd>W</kbd> / <kbd>Space</kbd> Nhảy</p>
+      <p><kbd>J</kbd> / Chuột trái Tấn công</p>
+      <p>Bấm <kbd>K</kbd> / Chuột phải: Chém xa · Giữ <kbd>K</kbd> ít nhất 0,35 giây rồi thả: Gồng chiêu</p>
+      <p>Giữ <kbd>K</kbd> rồi bấm <kbd>Z</kbd>, <kbd>X</kbd> hoặc <kbd>C</kbd> để tung combo thay cho chém xa hoặc gồng chiêu.</p>
+      <p>Đổi hệ K: <kbd>1</kbd> Lửa · <kbd>2</kbd> Băng · <kbd>3</kbd> Sét · <kbd>4</kbd> Thánh · <kbd>5</kbd> Hắc ám</p>
+      <p>Gồng K hệ Sét: <kbd>J</kbd> gây gấp đôi sát thương cơ bản trong 5 giây. Hắc ám <kbd>K</kbd> + <kbd>X</kbd>: quái trúng ấn không gây sát thương trong 3 giây.</p>
+      <p><kbd>V</kbd> Bật/tắt thời tiết · <span id="weather-hint"></span></p>
+      <p><kbd>R</kbd> Chơi lại</p>
+      <p id="element-hint" class="element-hint" aria-live="polite"></p>
+      <p id="combo-hint" class="combo-hint"></p>
+    </footer>
+  </main>
+</body>
+</html>
